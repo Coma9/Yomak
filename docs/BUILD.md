@@ -29,7 +29,7 @@
 
 ### Signed release APK
 
-يتشغّل يدويًا فقط، على الفرع الافتراضي، وبيستخدم بيئة GitHub اسمها `release`. ما بيشتغلش على Pull Requests.
+يتشغّل يدويًا على الفرع الافتراضي، وكمان عند تعديل ملف `.github/workflows/release.yml` على `main`، وبيستخدم بيئة GitHub اسمها `release`. ما بيشتغلش على Pull Requests.
 
 من **Settings → Environments → release → Environment secrets**، ضيف:
 

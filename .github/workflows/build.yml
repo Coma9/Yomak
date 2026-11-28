@@ -57,7 +57,7 @@ jobs:
       - name: Install Android SDK packages
         run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"'
       - name: Build application and UI test APKs
-        run: ./gradlew --no-daemon --stacktrace :app:assembleDebug :app:assembleDebugAndroidTest
+        run: ./gradlew --no-daemon --stacktrace --info :app:assembleDebug :app:assembleDebugAndroidTest
       - name: Enable emulator acceleration
         if: github.event_name == 'workflow_dispatch' && inputs.ui_tests
         run: |
