@@ -1,5 +1,9 @@
 # يومك — Yomak 1.0
 
+Simple app to organize your day, your cash and goals
+
+[![Build APK](https://github.com/Coma9/Yomak/actions/workflows/build.yml/badge.svg)](https://github.com/Coma9/Yomak/actions/workflows/build.yml)
+
 تطبيق أندرويد أصلي بالمصري، من اليمين للشمال. واجهاته ومنطقه مكتوبين ببايثون باستخدام Chaquopy، مع ملف Java صغير لدورة حياة أندرويد واختيار ملفات النسخ الاحتياطي. مش محتاج متصفح أو اتصال بالإنترنت.
 
 ## الاستخدام
