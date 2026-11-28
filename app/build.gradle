@@ -1,0 +1,50 @@
+plugins {
+    id 'com.android.application'
+    id 'com.chaquo.python'
+}
+android {
+    namespace 'app.daywell.personal'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'app.daywell.personal'
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+        resValue 'string', 'app_name', 'يومك'
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+        ndk { abiFilters 'arm64-v8a', 'armeabi-v7a', 'x86_64' }
+    }
+    signingConfigs {
+        release {
+            def keystorePath = System.getenv('DAYWELL_KEYSTORE')
+            if (keystorePath) storeFile file(keystorePath)
+            storePassword System.getenv('DAYWELL_STORE_PASSWORD')
+            keyAlias System.getenv('DAYWELL_KEY_ALIAS') ?: 'daywell'
+            keyPassword System.getenv('DAYWELL_KEY_PASSWORD')
+        }
+    }
+    buildTypes {
+        debug {
+            applicationIdSuffix '.debug'
+            versionNameSuffix '-debug'
+            resValue 'string', 'app_name', 'يومك (تجربة)'
+        }
+        release { signingConfig signingConfigs.release; minifyEnabled false }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+chaquopy {
+    defaultConfig {
+        version '3.11'
+        // Otherwise Chaquopy discovers Python 3.11 on PATH, on any OS.
+        def pythonExecutable = System.getenv('DAYWELL_BUILD_PYTHON')
+        if (pythonExecutable) buildPython pythonExecutable
+    }
+}
+
+dependencies {
+    androidTestImplementation 'androidx.test:runner:1.6.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.6.1'
+}

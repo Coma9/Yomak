@@ -1,0 +1,33 @@
+# Machine-specific settings and generated builds
+.gradle/
+**/build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+
+# Signing materials, credentials and personal app data
+signing/
+private/
+.env
+.env.*
+*.env
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+*.sqlite*
+*.db
+*.db-*
+*backup*.json
+
+# Deliverables belong in Actions artifacts or GitHub Releases
+artifacts/
+dist/
+*.apk
+*.aab
+*.attachment.json
